@@ -1,0 +1,85 @@
+header {
+  background: var(--vermelho);
+  color: #fff;
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+}
+
+.topo {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 70px;
+  gap: 16px;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.icone {
+  font-size: 32px;
+}
+
+.logo strong {
+  display: block;
+  font-size: 20px;
+}
+
+.logo small {
+  font-size: 12px;
+  opacity: 0.85;
+}
+
+nav {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+
+nav a {
+  font-weight: 600;
+  opacity: 0.85;
+}
+
+nav a.ativo {
+  opacity: 1;
+  text-decoration: underline;
+  text-underline-offset: 6px;
+}
+
+.btn-carrinho {
+  background: #fff;
+  color: var(--vermelho);
+  padding: 8px 14px;
+  border-radius: 20px;
+  opacity: 1 !important;
+  text-decoration: none !important;
+  position: relative;
+}
+
+.contador {
+  position: absolute;
+  top: -6px;
+  right: -6px;
+  background: var(--amarelo);
+  color: #222;
+  font-size: 12px;
+  min-width: 20px;
+  height: 20px;
+  border-radius: 10px;
+  display: grid;
+  place-items: center;
+  padding: 0 5px;
+}
+
+@media (max-width: 600px) {
+  .logo small,
+  nav > a:first-child {
+    display: none;
+  }
+}

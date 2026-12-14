@@ -1,0 +1,21 @@
+<header>
+  <div class="container topo">
+    <a routerLink="/" class="logo">
+      <span class="icone">🍔</span>
+      <div>
+        <strong>Lanche da Praça</strong>
+        <small>Aberto todos os dias das 18h às 23h</small>
+      </div>
+    </a>
+
+    <nav>
+      <a routerLink="/" routerLinkActive="ativo" [routerLinkActiveOptions]="{ exact: true }">Cardápio</a>
+      <a routerLink="/carrinho" routerLinkActive="ativo" class="btn-carrinho">
+        🛒 Carrinho
+        @if (carrinho.quantidadeTotal() > 0) {
+          <span class="contador">{{ carrinho.quantidadeTotal() }}</span>
+        }
+      </a>
+    </nav>
+  </div>
+</header>

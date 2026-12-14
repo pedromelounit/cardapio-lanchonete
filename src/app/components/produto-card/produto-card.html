@@ -1,0 +1,24 @@
+<div class="card">
+  <div class="emoji">{{ produto().emoji }}</div>
+
+  <div class="info">
+    <h3>
+      {{ produto().nome }}
+      @if (produto().destaque) {
+        <span class="tag">Mais pedido</span>
+      }
+    </h3>
+    <p>{{ produto().descricao }}</p>
+
+    <div class="rodape">
+      <span class="preco">{{ produto().preco | currency: 'BRL' }}</span>
+      <button (click)="adicionar.emit(produto())">
+        @if (quantidade() > 0) {
+          + Adicionar ({{ quantidade() }})
+        } @else {
+          + Adicionar
+        }
+      </button>
+    </div>
+  </div>
+</div>

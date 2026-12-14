@@ -1,0 +1,11 @@
+main {
+  min-height: calc(100vh - 130px);
+}
+
+footer {
+  background: #222;
+  color: #aaa;
+  font-size: 13px;
+  padding: 20px 0;
+  text-align: center;
+}

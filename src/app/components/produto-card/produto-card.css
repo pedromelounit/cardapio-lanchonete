@@ -1,0 +1,73 @@
+.card {
+  display: flex;
+  gap: 14px;
+  background: #fff;
+  border-radius: 12px;
+  padding: 14px;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.08);
+  height: 100%;
+}
+
+.emoji {
+  font-size: 44px;
+  width: 76px;
+  height: 76px;
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  background: #fff4e0;
+  border-radius: 10px;
+}
+
+.info {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+h3 {
+  font-size: 17px;
+  margin-bottom: 4px;
+}
+
+.tag {
+  font-size: 11px;
+  background: var(--amarelo);
+  padding: 2px 8px;
+  border-radius: 10px;
+  margin-left: 4px;
+  vertical-align: middle;
+}
+
+p {
+  color: #666;
+  font-size: 14px;
+  margin-bottom: 10px;
+}
+
+.rodape {
+  margin-top: auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+}
+
+.preco {
+  font-weight: 700;
+  font-size: 18px;
+}
+
+button {
+  background: var(--vermelho);
+  color: #fff;
+  border: none;
+  padding: 8px 14px;
+  border-radius: 8px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+button:hover {
+  background: var(--vermelho-escuro);
+}

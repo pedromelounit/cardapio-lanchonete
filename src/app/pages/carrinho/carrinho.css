@@ -1,0 +1,169 @@
+h1 {
+  margin: 28px 0 18px;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: 1fr 340px;
+  gap: 20px;
+  align-items: start;
+  padding-bottom: 40px;
+}
+
+.item {
+  display: flex;
+  gap: 12px;
+  background: #fff;
+  padding: 14px;
+  border-radius: 12px;
+  margin-bottom: 10px;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.08);
+}
+
+.emoji {
+  font-size: 34px;
+}
+
+.dados {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.linha {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+input,
+select {
+  width: 100%;
+  padding: 9px 12px;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  font-size: 14px;
+  margin-top: 4px;
+}
+
+.qtd {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.qtd button {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  border: 1px solid #ddd;
+  background: #fff;
+  font-size: 16px;
+  cursor: pointer;
+}
+
+.remover,
+.limpar {
+  background: none;
+  border: none;
+  color: var(--vermelho);
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.resumo {
+  background: #fff;
+  padding: 20px;
+  border-radius: 12px;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.08);
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  position: sticky;
+  top: 90px;
+}
+
+label {
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.opcoes {
+  display: flex;
+  gap: 8px;
+}
+
+.opcoes button {
+  flex: 1;
+  padding: 9px;
+  border: 1px solid #ddd;
+  background: #fff;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.opcoes button.ativo {
+  border-color: var(--vermelho);
+  color: var(--vermelho);
+  background: #fff0ee;
+}
+
+.valores div {
+  display: flex;
+  justify-content: space-between;
+  padding: 4px 0;
+  color: #555;
+}
+
+.valores .total {
+  border-top: 1px solid #eee;
+  margin-top: 6px;
+  padding-top: 10px;
+  color: #222;
+  font-weight: 700;
+  font-size: 18px;
+}
+
+.enviar {
+  background: #25d366;
+  color: #fff;
+  border: none;
+  padding: 14px;
+  border-radius: 10px;
+  font-weight: 700;
+  font-size: 15px;
+  cursor: pointer;
+}
+
+.enviar:disabled {
+  background: #aaa;
+  cursor: not-allowed;
+}
+
+.vazio {
+  text-align: center;
+  padding: 50px 0;
+  color: #666;
+}
+
+.btn {
+  display: inline-block;
+  margin-top: 14px;
+  background: var(--vermelho);
+  color: #fff;
+  padding: 10px 20px;
+  border-radius: 8px;
+  font-weight: 600;
+}
+
+@media (max-width: 800px) {
+  .grid {
+    grid-template-columns: 1fr;
+  }
+
+  .resumo {
+    position: static;
+  }
+}

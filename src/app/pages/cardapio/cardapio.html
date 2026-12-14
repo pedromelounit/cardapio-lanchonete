@@ -1,0 +1,44 @@
+<section class="banner">
+  <div class="container">
+    <h1>Fome? A gente resolve.</h1>
+    <p>Monte seu pedido e envie direto pelo WhatsApp. Entrega em Aracaju.</p>
+  </div>
+</section>
+
+<div class="container">
+  <div class="filtros">
+    <input
+      type="search"
+      placeholder="Buscar no cardápio..."
+      [value]="busca()"
+      (input)="busca.set($any($event.target).value)"
+    />
+
+    <div class="categorias">
+      @for (cat of categorias; track cat.valor) {
+        <button
+          [class.ativo]="categoriaAtual() === cat.valor"
+          (click)="categoriaAtual.set(cat.valor)"
+        >
+          {{ cat.nome }}
+        </button>
+      }
+    </div>
+  </div>
+
+  <div class="lista">
+    @for (produto of produtosFiltrados(); track produto.id) {
+      <app-produto-card
+        [produto]="produto"
+        [quantidade]="carrinho.quantidadeDo(produto.id)"
+        (adicionar)="adicionar($event)"
+      />
+    } @empty {
+      <p class="vazio">Nenhum produto encontrado para "{{ busca() }}".</p>
+    }
+  </div>
+</div>
+
+@if (aviso()) {
+  <div class="toast">✔ {{ aviso() }}</div>
+}

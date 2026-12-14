@@ -1,0 +1,89 @@
+<div class="container">
+  <h1>Seu pedido</h1>
+
+  @if (carrinho.itens().length === 0) {
+    <div class="vazio">
+      <p>Seu carrinho está vazio 😕</p>
+      <a routerLink="/" class="btn">Ver cardápio</a>
+    </div>
+  } @else {
+    <div class="grid">
+      <div>
+        @for (item of carrinho.itens(); track item.produto.id) {
+          <div class="item">
+            <span class="emoji">{{ item.produto.emoji }}</span>
+
+            <div class="dados">
+              <div class="linha">
+                <strong>{{ item.produto.nome }}</strong>
+                <span>{{ item.produto.preco * item.quantidade | currency: 'BRL' }}</span>
+              </div>
+
+              <input
+                type="text"
+                placeholder="Observação (ex: sem cebola)"
+                [ngModel]="item.observacao"
+                (ngModelChange)="carrinho.alterarObservacao(item.produto.id, $event)"
+              />
+
+              <div class="linha">
+                <div class="qtd">
+                  <button (click)="carrinho.alterarQuantidade(item.produto.id, item.quantidade - 1)">−</button>
+                  <span>{{ item.quantidade }}</span>
+                  <button (click)="carrinho.alterarQuantidade(item.produto.id, item.quantidade + 1)">+</button>
+                </div>
+                <button class="remover" (click)="carrinho.remover(item.produto.id)">Remover</button>
+              </div>
+            </div>
+          </div>
+        }
+
+        <button class="limpar" (click)="carrinho.limpar()">Limpar carrinho</button>
+      </div>
+
+      <form class="resumo" (ngSubmit)="enviarPedido()">
+        <h2>Finalizar</h2>
+
+        <label>
+          Seu nome
+          <input type="text" name="nome" [(ngModel)]="nome" required />
+        </label>
+
+        <div class="opcoes">
+          <button type="button" [class.ativo]="tipoEntrega() === 'entrega'" (click)="tipoEntrega.set('entrega')">
+            Entrega
+          </button>
+          <button type="button" [class.ativo]="tipoEntrega() === 'retirada'" (click)="tipoEntrega.set('retirada')">
+            Retirada
+          </button>
+        </div>
+
+        @if (tipoEntrega() === 'entrega') {
+          <label>
+            Endereço
+            <input type="text" name="endereco" [(ngModel)]="endereco" placeholder="Rua, número e bairro" />
+          </label>
+        }
+
+        <label>
+          Pagamento
+          <select name="pagamento" [(ngModel)]="pagamento">
+            <option value="pix">Pix</option>
+            <option value="cartão">Cartão</option>
+            <option value="dinheiro">Dinheiro</option>
+          </select>
+        </label>
+
+        <div class="valores">
+          <div><span>Subtotal</span><span>{{ carrinho.subtotal() | currency: 'BRL' }}</span></div>
+          @if (taxa() > 0) {
+            <div><span>Entrega</span><span>{{ taxa() | currency: 'BRL' }}</span></div>
+          }
+          <div class="total"><span>Total</span><span>{{ total() | currency: 'BRL' }}</span></div>
+        </div>
+
+        <button type="submit" class="enviar" [disabled]="!podeEnviar()">Enviar pedido no WhatsApp</button>
+      </form>
+    </div>
+  }
+</div>
